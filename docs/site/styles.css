@@ -1,0 +1,452 @@
+/* Standalone FISH servers site (also embedded by theziver.com/servers). */
+:root {
+    --accent-color: #00ff00;
+}
+html {
+    font-size: 24px;
+    background: #000000;
+}
+body.servers-page {
+    margin: 0;
+    padding: 0;
+    color: #00e000;
+    background: #000000;
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+.servers-page *,
+.servers-page *::before,
+.servers-page *::after {
+    box-sizing: border-box;
+}
+.servers-page a { color: var(--accent-color); }
+.servers-page [hidden] { display: none !important; }
+.servers-page div { margin-bottom: 0; line-height: 1.5; }
+.servers-page p { margin: 0; }
+.servers-shell {
+    width: 100%;
+    max-width: 1680px;
+    margin: 0 auto;
+    padding: 24px 27px 30px;
+    box-sizing: border-box;
+}
+.servers-page .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+.servers-page .servers-title {
+    margin: 0 auto 14px;
+    color: #00ff00;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+.servers-page .servers-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto;
+    max-width: 100%;
+}
+.servers-page .servers-footer {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    z-index: 20;
+}
+.servers-page .servers-update-note {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0;
+    padding: 3px 8px;
+    border: 1px solid #00b400;
+    border-radius: 4px;
+    background: #020802;
+    color: #00d800;
+    font-size: 0.58rem;
+    line-height: 1.3;
+    text-align: center;
+}
+.servers-page .admin-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid #00b400;
+    border-radius: 4px;
+    background: #000000;
+    color: #00ff00;
+    font-size: 0.72rem;
+    line-height: 1;
+    text-decoration: none;
+}
+.servers-page .admin-link:hover {
+    border-color: #00ff00;
+    background: #064006;
+    color: #bfffbf;
+}
+.servers-page .admin-link:focus-visible { outline: 2px solid #00ff00; outline-offset: 3px; }
+.servers-page .servers-update-note i {
+    flex: none;
+    color: #00ff00;
+    font-size: 0.56rem;
+}
+.servers-page .servers-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin: 0 0 18px;
+    padding: 39px 27px;
+    border: 1px dashed #00b400;
+    border-radius: 6px;
+    background: rgba(0, 255, 0, 0.02);
+    color: #00d000;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    text-align: center;
+}
+.servers-page .servers-message > i { color: #009a00; font-size: 1.4rem; }
+.servers-page .servers-message p { max-width: 62ch; margin: 0; color: inherit; font-size: inherit; line-height: inherit; }
+.servers-page .servers-message a { font-size: 0.85rem; font-weight: 700; }
+.servers-page .server-table {
+    --name-col: 300px;
+    --layout-fixed: 874px;
+    margin: 0 0 18px;
+    border: 1px solid #00b400;
+    background: #000000;
+}
+.servers-page .server-table-head,
+.servers-page .server-row {
+    display: grid;
+    grid-template-columns: 66px var(--name-col) 87px minmax(87px, 1fr) minmax(168px, 210px) 160px 90px 132px;
+    align-items: center;
+    column-gap: 8px;
+    min-width: 0;
+    padding: 0 10px;
+}
+.servers-page .server-table-head {
+    min-height: 42px;
+    border-bottom: 1px solid #00c800;
+    background: linear-gradient(180deg, #062006, #000800);
+    color: #00ff00;
+    font-size: 0.76rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+.servers-page .server-table-head span,
+.servers-page .server-row > * { white-space: nowrap; }
+.servers-page .server-table-head > span + span,
+.servers-page .server-row > * + * { box-shadow: inset 1px 0 0 rgba(0, 255, 0, 0.16); }
+.servers-page .server-table-head span:nth-child(n+2):nth-child(-n+7) { text-align: center; }
+.servers-page .server-table-head span:nth-child(8) { text-align: center; }
+.servers-page .server-table-head span:first-child { text-align: center; }
+.servers-page .server-table-head span:nth-child(2) { text-align: left; }
+.servers-page .server-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.servers-page .server-row {
+    min-height: 45px;
+    border-bottom: 1px solid #003800;
+    background: #000000;
+    color: #00d800;
+    font-size: 0.79rem;
+    line-height: 1.3;
+}
+.servers-page .server-row:nth-child(odd) { background: #031203; }
+.servers-page .server-row:last-child { border-bottom: 0; }
+.servers-page .server-row:hover { background: #062a06; box-shadow: inset 3px 0 0 #00ff00; }
+.servers-page .server-row.is-offline { color: #0b8a0b; }
+.servers-page .server-game-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    overflow: hidden;
+}
+.servers-page .server-game-logo {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 63px;
+    height: 32px;
+    color: #00ff00;
+    font-size: 0.92rem;
+    line-height: 1;
+}
+.servers-page .server-game-logo-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+.servers-page a.server-game-logo { border-radius: 2px; text-decoration: none; }
+.servers-page a.server-game-logo:hover { opacity: 0.8; }
+.servers-page .server-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    overflow: visible;
+}
+.servers-page .server-row-dot {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    margin-left: 6px;
+    border-radius: 50%;
+    background: #0b7a0b;
+}
+.servers-page .server-row-dot.is-online { background: #00ff00; box-shadow: 0 0 6px rgba(0, 255, 0, 0.65); }
+.servers-page .server-row-dot.is-offline { background: #ff3b30; }
+.servers-page .server-name-link {
+    flex: 1 1 auto;
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 0.82rem;
+    line-height: 1.25;
+    color: #00ff00;
+    font-weight: 700;
+    text-decoration: none;
+}
+.servers-page .server-row.is-offline .server-name-link { color: #0f920f; }
+.servers-page .server-players-cell {
+    text-align: center;
+    font-weight: 700;
+    color: #00ff00;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.servers-page .server-players-max { color: #0fc40f; font-size: 0.76rem; font-weight: 600; }
+.servers-page .server-players-cell.is-full { color: #ff4d4d; }
+.servers-page .server-row.is-offline .server-players-cell { color: #0b9a0b; }
+.servers-page .server-location-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    color: #00d000;
+    font-size: 0.74rem;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+}
+.servers-page .server-location-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.servers-page .server-updated-cell {
+    color: #00c800;
+    font-size: 0.72rem;
+    text-align: center;
+    white-space: nowrap;
+}
+.servers-page .server-row.is-offline .server-location-cell,
+.servers-page .server-row.is-offline .server-updated-cell { color: #0b8a0b; }
+.servers-page .server-flag {
+    flex: none;
+    display: inline-block;
+    width: 27px;
+    height: 18px;
+    border-radius: 1px;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px rgba(0, 255, 0, 0.45);
+}
+.servers-page .server-ip-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    overflow: hidden;
+}
+.servers-page button.server-ip-cell { cursor: pointer; }
+.servers-page button.server-ip-cell:hover .server-address-cell { color: #7dff7d; text-decoration: underline; }
+.servers-page button.server-ip-cell:focus-visible { outline: 2px solid #00ff00; outline-offset: 2px; }
+.servers-page .server-address-cell {
+    flex: 0 1 auto;
+    min-width: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.7rem;
+    color: #00d000;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.servers-page .server-map-cell {
+    color: #00f000;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.servers-page .server-row.is-offline .server-map-cell,
+.servers-page .server-row.is-offline .server-address-cell { color: #0b8a0b; }
+.servers-page .server-row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+.servers-page .server-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    box-sizing: border-box;
+    min-height: 54px;
+    padding: 9px 18px;
+    border: 1px solid #00b400;
+    border-radius: 6px;
+    background: #020a02;
+    color: #00e800;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.servers-page .server-btn:hover { border-color: #00ff00; background: #064006; color: #bfffbf; }
+.servers-page .server-btn i { font-size: 0.7rem; }
+.servers-page .server-btn-small { min-height: 38px; padding: 5px 10px; gap: 6px; border-radius: 5px; font-size: 0.68rem; }
+.servers-page .server-btn-icon { width: 36px; padding: 5px 0; }
+.servers-page a.server-btn,
+.servers-page a.server-btn:hover { text-decoration: none; text-shadow: none; transform: none; }
+.servers-page .server-btn-primary { border-color: var(--accent-color); background: var(--accent-color); color: #000000; }
+.servers-page .server-btn-primary:hover { border-color: #7dff7d; background: #7dff7d; color: #000000; }
+.servers-page .server-btn:focus-visible,
+.servers-page .server-game-logo:focus-visible { outline: 2px solid #00ff00; outline-offset: 3px; }
+.servers-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 39px;
+    z-index: 1100;
+    max-width: min(90vw, 840px);
+    margin: 0;
+    padding: 14px 22px;
+    border: 1px solid #00b400;
+    border-radius: 6px;
+    background: #000000;
+    color: #00ff00;
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.45;
+    text-align: center;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 12px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    overflow-wrap: anywhere;
+}
+.servers-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (min-width: 900px) {
+    .servers-shell { padding: 33px 54px 36px; }
+}
+@media (max-width: 1250px) {
+    html { font-size: 20px; }
+    .servers-page .server-table { --layout-fixed: 768px; }
+    .servers-page .server-table-head,
+    .servers-page .server-row {
+        grid-template-columns: 66px var(--name-col) 78px minmax(66px, 1fr) minmax(177px, 198px) 140px 69px 117px;
+        column-gap: 5px;
+        padding: 0 10px;
+    }
+    .servers-page .server-table-head { font-size: 0.72rem; }
+    .servers-page .server-row { font-size: 0.76rem; }
+    .servers-page .server-game-logo { width: 60px; height: 30px; }
+    .servers-page .server-address-cell { font-size: 0.68rem; }
+}
+@media (max-width: 1110px) {
+    html { font-size: 18px; }
+    .servers-page .server-table { --layout-fixed: 473px; }
+    .servers-page .server-table-head,
+    .servers-page .server-row {
+        grid-template-columns: 48px var(--name-col) 64px minmax(60px, 1fr) 162px 112px;
+        column-gap: 3px;
+        padding: 0 6px;
+    }
+    .servers-page .server-table-head { font-size: 0.64rem; }
+    .servers-page .server-row { font-size: 0.66rem; }
+    .servers-page .server-game-logo { width: 44px; height: 22px; }
+    .servers-page .server-table-head span:nth-child(6),
+    .servers-page .server-table-head span:nth-child(7),
+    .servers-page .server-location-cell,
+    .servers-page .server-updated-cell { display: none; }
+    .servers-page .server-address-cell { font-size: 0.56rem; }
+    .servers-page .server-btn-small { min-height: 33px; padding: 3px 6px; gap: 5px; border-radius: 4px; font-size: 0.6rem; }
+    .servers-page .server-btn-icon { width: 27px; }
+    .servers-page .server-row > * + * { box-shadow: inset 1px 0 0 rgba(0, 255, 0, 0.16); }
+}
+@media (max-width: 690px) {
+    html { font-size: 16px; }
+    .servers-page .server-table { --layout-fixed: 146px; }
+    .servers-page .server-table-head,
+    .servers-page .server-row {
+        grid-template-columns: 32px var(--name-col) 42px 58px;
+        column-gap: 2px;
+        padding: 0 4px;
+    }
+    .servers-page .server-table-head { font-size: 0.68rem; }
+    .servers-page .server-row { font-size: 0.72rem; }
+    .servers-page .server-table-head span:nth-child(4),
+    .servers-page .server-table-head span:nth-child(5),
+    .servers-page .server-map-cell,
+    .servers-page .server-ip-cell { display: none; }
+    .servers-page .server-game-logo { width: 30px; height: 15px; }
+    .servers-page .server-flag { width: 20px; height: 14px; }
+    .servers-page .server-name-cell { gap: 4px; }
+    .servers-page .server-row-dot { width: 7px; height: 7px; }
+    .servers-page .server-btn-small { padding: 3px 5px; gap: 3px; font-size: 0.56rem; }
+    .servers-page .server-row-actions .server-btn-icon { display: none; }
+}
+@media (max-width: 840px) {
+    .servers-shell { padding: 21px 18px 27px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .servers-page *,
+    .servers-page *::before,
+    .servers-page *::after,
+    .servers-toast { transition: none !important; }
+}

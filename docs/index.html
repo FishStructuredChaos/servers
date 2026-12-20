@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://cdnjs.cloudflare.com; img-src 'self' https: data:; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; connect-src 'self' https://raw.githubusercontent.com https://gist.githubusercontent.com; base-uri 'self'; form-action 'none'">
+    <title>＜＞＜ SERVERS</title>
+    <link rel="icon" type="image/x-icon" href="site/favicon.ico">
+    <link rel="stylesheet" href="site/fonts.css">
+    <link rel="stylesheet" href="site/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body class="servers-page">
+<main class="servers-shell">
+    <div id="servers-message" class="servers-message" role="status">
+        <i id="servers-message-icon" class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>
+        <p id="servers-message-text">Loading servers…</p>
+        <button type="button" id="servers-retry" class="server-btn" hidden>Try again</button>
+    </div>
+
+    <p class="servers-title">FISH ＜＞＜ COMMUNITY GAME SERVERS</p>
+
+    <div class="server-table">
+        <div class="server-table-head" aria-hidden="true">
+            <span>Game</span>
+            <span>Server name</span>
+            <span>Players</span>
+            <span>Map</span>
+            <span>IP</span>
+            <span>Location</span>
+            <span>Updated</span>
+            <span>Join</span>
+        </div>
+        <ul id="server-list" class="server-list"></ul>
+    </div>
+
+    <div class="servers-topbar">
+        <p class="servers-update-note"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>Servers refresh every 5 minutes.</p>
+    </div>
+
+    <div class="servers-footer">
+        <a class="admin-link" href="/admin/" target="_blank" rel="noopener noreferrer" aria-label="Admin" title="Admin"><i class="fa-solid fa-gear" aria-hidden="true"></i></a>
+    </div>
+</main>
+
+<div id="servers-toast" class="servers-toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="site/app.js"></script>
+</body>
+</html>

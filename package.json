@@ -1,0 +1,14 @@
+{
+  "name": "fish-servers-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Scheduled GitHub Actions worker that scans game servers from the FISH server registry Gist.",
+  "scripts": {
+    "test": "node --test",
+    "scan": "node src/scan.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

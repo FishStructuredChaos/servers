@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.github.com https://gist.githubusercontent.com; base-uri 'self'; form-action 'none'">
+    <title>＜＞＜ SERVERS ADMIN</title>
+    <link rel="icon" type="image/x-icon" href="../site/favicon.ico">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-page">
+<main class="admin-shell" id="admin-app">
+    <header class="admin-header">
+        <p class="admin-back"><a href="../">← Server browser</a></p>
+        <h1>SERVER ADMIN</h1>
+    </header>
+
+    <section class="admin-card admin-token-card">
+        <div class="admin-token-row">
+            <input id="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="GitHub token (github_pat_…)" aria-label="GitHub token">
+            <button type="button" id="load-btn" class="admin-btn admin-btn-primary">Load registry</button>
+        </div>
+        <p class="admin-hint">Kept in memory only. Needs Gist read/write.</p>
+        <details class="admin-help">
+            <summary>How to create a token</summary>
+            <ol>
+                <li>GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens.</li>
+                <li>Repository access: only this repository. Account permissions → <strong>Gists: Read and write</strong>. Or a classic token with only the <code>gist</code> scope.</li>
+                <li>Paste it above. Never commit or share it.</li>
+            </ol>
+        </details>
+    </section>
+
+    <p id="admin-message" class="admin-message" role="status" aria-live="polite" hidden></p>
+
+    <div id="workspace" hidden>
+        <p id="registry-warning" class="admin-warning" hidden></p>
+
+        <section class="admin-card">
+            <h2 id="form-heading">Add a server</h2>
+            <form id="server-form" autocomplete="off" novalidate>
+                <div class="admin-grid">
+                    <div class="admin-field">
+                        <label for="game">Game *</label>
+                        <input id="game" list="game-options" placeholder="Rust, CS2, S&box, Minecraft…" required>
+                        <datalist id="game-options">
+                            <option value="Rust"></option>
+                            <option value="CS2"></option>
+                            <option value="Garry's Mod"></option>
+                            <option value="S&box"></option>
+                            <option value="Minecraft"></option>
+                            <option value="Minecraft: Java Edition"></option>
+                            <option value="Team Fortress 2"></option>
+                            <option value="Left 4 Dead 2"></option>
+                            <option value="Counter-Strike: Source"></option>
+                            <option value="Half-Life 2 Deathmatch"></option>
+                        </datalist>
+                    </div>
+                    <div class="admin-field">
+                        <label for="name">Server name (auto)</label>
+                        <input id="name" maxlength="80" placeholder="Leave empty — filled by scan">
+                    </div>
+                    <div class="admin-field admin-span-2">
+                        <label for="address">Address</label>
+                        <input id="address" placeholder="203.0.113.10:28015" spellcheck="false">
+                    </div>
+                    <div class="admin-field">
+                        <label for="query_port">Query port</label>
+                        <input id="query_port" inputmode="numeric" placeholder="Auto (Rust often 28017)">
+                    </div>
+                    <div class="admin-field">
+                        <label for="map">Map (auto)</label>
+                        <input id="map" maxlength="48" placeholder="Auto from server scan">
+                    </div>
+                </div>
+
+                <details class="admin-advanced">
+                    <summary>More options</summary>
+                    <p class="admin-hint">Only Game, Address and Query port are needed; scan method can stay Auto. Server name, map, S&box lobby ID, players, max players, country and status are filled automatically by scans.</p>
+                    <div class="admin-grid">
+                        <div class="admin-field">
+                            <label for="lobby_id">S&box lobby ID (auto)</label>
+                            <input id="lobby_id" inputmode="numeric" placeholder="Auto from A2S scan" spellcheck="false">
+                        </div>
+                        <div class="admin-field">
+                            <label for="query">Scan method</label>
+                            <select id="query">
+                                <option value="">Auto (from game name)</option>
+                                <option value="a2s">A2S / Steam query</option>
+                                <option value="minecraft">Minecraft Java ping</option>
+                                <option value="manual">Manual — do not scan</option>
+                            </select>
+                        </div>
+                        <div class="admin-field admin-span-2">
+                            <label for="description">Description</label>
+                            <input id="description" maxlength="200" placeholder="Optional">
+                        </div>
+                        <div class="admin-field">
+                            <label for="connect_url">Connect URL override</label>
+                            <input id="connect_url" placeholder="steam://… or https://…" spellcheck="false">
+                        </div>
+                        <div class="admin-field">
+                            <label for="connect_command">Connect command override</label>
+                            <input id="connect_command" placeholder="connect 203.0.113.10:28015" spellcheck="false">
+                        </div>
+                    </div>
+                </details>
+
+                <div class="admin-actions">
+                    <button type="submit" id="save-btn" class="admin-btn admin-btn-primary">Add server</button>
+                    <button type="button" id="cancel-edit-btn" class="admin-btn" hidden>Cancel</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="admin-card">
+            <h2 id="list-heading">Servers <span id="server-count" class="admin-count"></span></h2>
+            <p id="empty-list" class="admin-hint" hidden>No servers yet.</p>
+            <ul id="server-admin-list" class="admin-list"></ul>
+        </section>
+    </div>
+</main>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
