@@ -1,0 +1,32 @@
+{
+  "updated_at": "2026-12-26T11:25:17.530Z",
+  "servers": [
+    {
+      "game": "S&box",
+      "name": "🐟 | SANDBOX | ＜＞＜ | BIG CITY | theziver.com | 🐟",
+      "address": "13.60.209.48:27015",
+      "query_port": 27016,
+      "max_players": 21,
+      "lobby_id": "85568392937164698",
+      "query": "a2s",
+      "map": "Big City",
+      "description": "sandbox server made by theziver",
+      "status": "online",
+      "players": 0,
+      "updated_at": "2026-12-26T11:25:17.530Z",
+      "country": "SE"
+    },
+    {
+      "game": "Rust",
+      "address": "66.51.96.93:28015",
+      "query_port": 28016,
+      "name": "Rust Fish < > <",
+      "status": "online",
+      "players": 0,
+      "max_players": 75,
+      "map": "Procedural Map",
+      "updated_at": "2026-12-26T11:25:17.530Z",
+      "country": "US"
+    }
+  ]
+}
